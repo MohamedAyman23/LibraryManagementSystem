@@ -1,60 +1,54 @@
 # Library Management System
 
-A comprehensive console-based Library Management System developed in Java. This application facilitates efficient management of library operations by providing distinct roles for users and administrators. Users can browse, search, and borrow books, while administrators have enhanced control to add, update, or remove books and manage users.
+A console-based library management application in Java. Users sign up with a username, password and role, then log in as a regular user or an administrator. All data is kept in memory while the program runs.
 
-## Project Overview
+## Features
 
-This system simulates a real-world library environment where multiple users interact with the catalog and manage book loans. The project is designed with modular Java classes that separate concerns such as user management, book inventory, and system operations. It features a simple and user-friendly text-based interface for easy navigation and interaction.
+**Accounts**
+- Sign up with a username, password and role (ADMIN or USER)
+- Log in as a user or as an administrator
 
-## Key Features
+**Administrator menu**
+- Add, remove and list members
+- Add, remove and list books
+- Borrow and return books on behalf of a member
 
-- **User Authentication:**  
-  Secure login system differentiates between regular users and administrators, ensuring role-based access control.
+**User menu**
+- List books
+- Borrow and return books
 
-- **User Role:**  
-  - Browse and search for books by title, author, or ISBN.  
-  - Borrow and return books with validation to prevent multiple borrowings of the same copy.  
-  - View personal borrowing history and current loan status.
+**Borrowing rules**
+- A borrowed book is due 14 days after it is borrowed
+- Each book keeps a borrowing history
+- Late returns are fined per day late, and the member is suspended for 7 days
+- Book details shown depend on the role: administrators also see the borrower, borrow date and due date
 
-- **Administrator Role:**  
-  - Add new books with full metadata including title, author, ISBN, and quantity.  
-  - Update existing book information and inventory count.  
-  - Remove books from the catalog when necessary.  
-  - Manage user accounts and their borrowing privileges.  
+## Project structure
 
-- **Book Management:**  
-  Efficient handling of book data with appropriate validations for inventory counts and user transactions.
+```
+src/main/java/newclass/librarymanagementsystem/
+├── Main.java            Entry point
+├── LibrarySystem.java   Menus for sign-up, login, users and administrators
+├── Library.java         Members and books, stored in HashMaps
+├── Book.java            Book details, borrowing and history
+├── Member.java          Member details, borrowed books and fines
+├── UserAccount.java     Login account with a role
+└── UserRole.java        ADMIN and USER roles
+```
 
-- **Data Persistence:**  
-  (If implemented) Save and load data from files or databases to preserve library state between sessions.
+## Requirements
 
-- **Robust Error Handling:**  
-  Ensures smooth user experience by managing invalid inputs and exceptional cases gracefully.
+- JDK 23
+- Maven
 
-## Project Structure
+## Running
 
-LibraryManagementSystem/            Project root directory  
-├── src/                          Contains all Java source code files  
-│   ├── Main.java                 Entry point of the application that handles the main program loop  
-│   ├── User.java                 Represents library users with properties and methods related to user actions  
-│   ├── Admin.java                Extends User with administrative capabilities  
-│   ├── Book.java                 Defines the Book object with attributes like title, author, ISBN, and quantity  
-│   ├── Library.java              Core class managing collections of books and users, and handling operations  
-│   └── ...                      Additional utility or helper classes as needed  
+```bash
+mvn compile exec:java
+```
 
-├── .gitignore                   Lists files and folders to be excluded from Git tracking (e.g., build artifacts, IDE configs)  
-├── README.md                    Project documentation file  
-└── LICENSE                     MIT License document  
-
-## Getting Started
-
-To run this project:
-
-1. Clone the repository to your local machine.
-2. Open the project in your favorite Java IDE (e.g., NetBeans, IntelliJ IDEA, Eclipse).
-3. Compile and run the `Main.java` class.
-4. Follow on-screen prompts to log in as a user or admin and interact with the system.
+Or open the project in an IDE such as NetBeans or IntelliJ IDEA and run `Main`.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+MIT. See [LICENSE](LICENSE).
